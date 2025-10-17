@@ -27,14 +27,14 @@ contract BasicNFTTest is Test {
         );
     }
 
-      function testCanMintAndHaveABalance() public {
-    vm.prank(USER);
-    basicNft.mintNft(PUG);
+    function testCanMintAndHaveABalance() public {
+        vm.prank(USER);
+        basicNft.mintNft(PUG);
 
-    assert(basicNft.balanceOf(USER) == 1);
-    assert(keccak256(abi.encodePacked(PUG)) == keccak256(abi.encodePacked(basicNft.tokenURI(0))));
-
-
-    
-  }
+        assert(basicNft.balanceOf(USER) == 1);
+        assert(
+            keccak256(abi.encodePacked(PUG)) ==
+                keccak256(abi.encodePacked(basicNft.tokenURI(0)))
+        );
+    }
 }
