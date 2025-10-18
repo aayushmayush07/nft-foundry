@@ -1,10 +1,11 @@
-//SPDX-License-Identifier
+//SPDX-License-Identifier:MIT
 
 pragma solidity ^0.8.18;
 
 import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 error MoodNFT__CantFlipMoodIfNotOwner();
+
 contract MoodNft is ERC721 {
     uint256 private s_tokenCounter;
     string private s_sadSvgImageUri;
@@ -63,15 +64,17 @@ contract MoodNft is ERC721 {
         return "data:application/json;base64,";
     }
 
-function flipMood(uint256 tokenId) public {
-    if(getApproved(tokenId) != msg.sender && ownerOf(tokenId) != msg.sender){
-        revert MoodNFT__CantFlipMoodIfNotOwner();
-    }
+    function flipMood(uint256 tokenId) public {
+        if (
+            getApproved(tokenId) != msg.sender && ownerOf(tokenId) != msg.sender
+        ) {
+            revert MoodNFT__CantFlipMoodIfNotOwner();
+        }
 
-    if(s_tokenIdToMood[tokenId] == Mood.HAPPY){
-        s_tokenIdToMood[tokenId] = Mood.SAD;
-    } else{
-        s_tokenIdToMood[tokenId] =Mood.HAPPY;
+        if (s_tokenIdToMood[tokenId] == Mood.HAPPY) {
+            s_tokenIdToMood[tokenId] = Mood.SAD;
+        } else {
+            s_tokenIdToMood[tokenId] = Mood.HAPPY;
+        }
     }
-}
 }
